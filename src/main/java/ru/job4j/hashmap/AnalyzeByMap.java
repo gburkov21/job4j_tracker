@@ -37,7 +37,7 @@ public class AnalyzeByMap {
             List<Subject> subjects = pupil.subjects();
             for (Subject subject : subjects) {
                 String subjectName = subject.name();
-                tmpMap.put(subjectName, tmpMap.getOrDefault(subjectName, 0) + subject.score());
+                tmpMap.merge(subjectName, subject.score(), Integer::sum);
             }
         }
         for (String key : tmpMap.keySet()) {
@@ -67,7 +67,7 @@ public class AnalyzeByMap {
             List<Subject> subjects = pupil.subjects();
             for (Subject subject : subjects) {
                 String subjectName = subject.name();
-                tmpMap.put(subjectName, tmpMap.getOrDefault(subjectName, 0) + subject.score());
+                tmpMap.merge(subjectName, subject.score(), Integer::sum);
             }
         }
         for (String key : tmpMap.keySet()) {
